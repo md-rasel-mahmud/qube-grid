@@ -1,0 +1,298 @@
+{
+  "app": {
+    "brand": "QubeGrid",
+    "studio": "Theme Studio",
+    "editing": "Editing: {{name}}"
+  },
+  "toolbar": {
+    "saved": "Saved",
+    "unsaved": "Unsaved changes",
+    "desktop": "Desktop",
+    "mobile": "Mobile",
+    "viewportLabel": "Preview viewport mode",
+    "undo": "Undo",
+    "redo": "Redo",
+    "undoTooltip": "Undo (Cmd/Ctrl + Z)",
+    "redoTooltip": "Redo (Cmd/Ctrl + Shift + Z)",
+    "reset": "Reset",
+    "resetTooltip": "Reset to default theme",
+    "discard": "Discard",
+    "save": "Save",
+    "editSidebar": "Edit",
+    "editSidebarTitle": "Theme Customization",
+    "editSidebarDesc": "Customize storefront sections, colors, and content.",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "switchTheme": "Toggle color theme",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "languageLabel": "Select language",
+    "scrollTabsLeft": "Scroll tabs left",
+    "scrollTabsRight": "Scroll tabs right"
+  },
+  "layoutOrder": {
+    "title": "Storefront Section Order",
+    "dragHint": "Drag to reorder",
+    "header": "Header",
+    "footer": "Footer",
+    "pinnedTop": "Pinned top",
+    "pinnedBottom": "Pinned bottom",
+    "heroSection": "Hero Section",
+    "featuredProducts": "Featured Products",
+    "hideSection": "Hide section",
+    "showSection": "Show section"
+  },
+  "tabs": {
+    "general": {
+      "label": "General",
+      "title": "General Theme Settings",
+      "description": "Configure store name, primary and secondary colors, and typography."
+    },
+    "header": {
+      "label": "Header",
+      "title": "Header & Navigation",
+      "description": "Customize your store logo, announcement bar, and navigation links."
+    },
+    "hero": {
+      "label": "Hero",
+      "title": "Hero Story Section",
+      "description": "Control the hero headline, description, product image, and CTA button."
+    },
+    "featuredProducts": {
+      "label": "Products",
+      "title": "Featured Products",
+      "description": "Choose how many and which products to display on your storefront."
+    },
+    "footer": {
+      "label": "Footer",
+      "title": "Footer Settings",
+      "description": "Manage your footer description, social media links, and copyright text."
+    }
+  },
+  "fields": {
+    "general": {
+      "storeName": {
+        "label": "Store Name",
+        "placeholder": "e.g., Sera Khabar",
+        "description": "Displayed in the header, browser bar, and footer."
+      },
+      "primaryColor": {
+        "label": "Primary Color",
+        "description": "Applied to main buttons, headings, and story progress bars."
+      },
+      "secondaryColor": {
+        "label": "Secondary Color",
+        "description": "Applied to the announcement bar, badges, and accents."
+      },
+      "fontFamily": {
+        "label": "Storefront Font",
+        "description": "Updates the active font family across the storefront preview."
+      }
+    },
+    "header": {
+      "logoUrl": {
+        "label": "Logo Image",
+        "placeholder": "Paste logo URL or upload a local file",
+        "description": "Leave empty to display the store name wordmark."
+      },
+      "showAnnouncementBar": {
+        "label": "Show Announcement Bar",
+        "description": "Displays a top offer ribbon above the navigation header."
+      },
+      "announcementText": {
+        "label": "Announcement Text",
+        "placeholder": "Free delivery on orders over ৳1,000"
+      },
+      "navItemsTitle": "Navigation Menu Items",
+      "navItemsDesc": "Add, rename, or remove links shown in the header.",
+      "addLink": "Add link",
+      "emptyNav": "No navigation items yet. Click Add link to create one.",
+      "labelPlaceholder": "Label",
+      "urlPlaceholder": "#url",
+      "newLinkLabel": "New Link"
+    },
+    "hero": {
+      "enabled": {
+        "label": "Enable Hero Section",
+        "description": "Turn off to hide the hero carousel from the live preview."
+      },
+      "heading": {
+        "label": "Main Heading",
+        "placeholder": "e.g., Liquid Date Jaggery"
+      },
+      "subheading": {
+        "label": "Subheading / Description",
+        "placeholder": "e.g., Pure winter date sap simmered over clay ovens."
+      },
+      "backgroundImageUrl": {
+        "label": "Hero Product Image",
+        "placeholder": "/assets/products/jhola-gur.png",
+        "description": "Paste an image path/URL or upload a local file."
+      },
+      "buttonText": {
+        "label": "Button Text",
+        "placeholder": "Explore Jhola Gur"
+      },
+      "buttonUrl": {
+        "label": "Button URL",
+        "placeholder": "#featured-products"
+      }
+    },
+    "featuredProducts": {
+      "enabled": {
+        "label": "Enable Featured Products",
+        "description": "Turn off to hide the product grid from the preview."
+      },
+      "heading": {
+        "label": "Section Heading",
+        "placeholder": "Our Featured Products"
+      },
+      "displayCount": {
+        "label": "Products to Display",
+        "description": "Maximum number of selected products shown in the grid."
+      },
+      "selectProducts": "Select Products ({{selected}}/{{total}})",
+      "showingCount": "Showing {{count}} products in preview.",
+      "selectAll": "All",
+      "clearAll": "Clear"
+    },
+    "footer": {
+      "description": {
+        "label": "Footer Description",
+        "placeholder": "Short description about your store"
+      },
+      "copyrightText": {
+        "label": "Copyright Text",
+        "placeholder": "© 2026 Sera Khabar. All rights reserved."
+      },
+      "socialLinksTitle": "Social Media Links",
+      "socialLinksDesc": "Connect your social profiles to the storefront footer.",
+      "addSocial": "Add link",
+      "emptySocial": "No social media links configured yet."
+    }
+  },
+  "imageUpload": {
+    "upload": "Upload",
+    "localFile": "Local uploaded image",
+    "localPreviewTitle": "Local file preview",
+    "externalUrlTitle": "Image path / URL",
+    "storedLocally": "Stored in local state",
+    "loadFailed": "Unable to load image",
+    "invalidType": "Please select a valid image file (PNG, JPG, WebP).",
+    "tooLarge": "Image must be under 3 MB for local preview.",
+    "readError": "Could not read the selected file.",
+    "clearImage": "Clear image",
+    "uploadAria": "Upload local image"
+  },
+  "socialPlatforms": {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "youtube": "YouTube",
+    "twitter": "X / Twitter",
+    "linkedin": "LinkedIn",
+    "tiktok": "TikTok"
+  },
+  "dialogs": {
+    "discardTitle": "Discard unsaved changes?",
+    "discardDesc": "Your storefront preview will revert to the last saved theme. You can still undo this action afterwards.",
+    "discardConfirm": "Discard changes",
+    "resetTitle": "Reset theme to defaults?",
+    "resetDesc": "All sections, colors, typography, and layout order will reset to defaults and clear browser storage.",
+    "resetConfirm": "Reset to defaults",
+    "cancel": "Cancel"
+  },
+  "toasts": {
+    "saved": "Theme saved successfully",
+    "storageError": "Storage quota exceeded — try a smaller image",
+    "discarded": "Unsaved changes discarded",
+    "reset": "Theme reset to defaults"
+  },
+  "preview": {
+    "stageLabel": "Live storefront preview",
+    "liveBadge": "Live Preview",
+    "mobileTime": "9:41",
+    "mobileWidth": "390px",
+    "search": "Search",
+    "bag": "Bag",
+    "mobileMenu": "Mobile menu",
+    "featuredSubtitle": "Authentic rural Bengali date jaggery, patali, and homemade essentials.",
+    "totalItems": "{{count}} items total",
+    "addToBag": "Add to Bag",
+    "followUs": "Follow Us",
+    "poweredBy": "Powered by QubeGrid",
+    "allSectionsHiddenTitle": "All sections are currently hidden",
+    "allSectionsHiddenDesc": "Enable Hero Section or Featured Products from the editor panel.",
+    "noProductsTitle": "No products selected",
+    "noProductsDesc": "Select products from the Products tab to display them here.",
+    "storyIndicator": "Hero story indicator"
+  },
+  "defaults": {
+    "storeName": "Sera Khabar",
+    "announcementText": "Fresh winter morning date sap, clay-oven simmered — Free delivery over ৳1,000",
+    "nav1": "All Products",
+    "nav2": "Date Jaggery",
+    "nav3": "Homemade",
+    "nav4": "Our Story",
+    "heroHeading": "Liquid Jhola Gur",
+    "heroSubheading": "A spoonful with roti, muri, or payesh — pure winter date sap simmered over clay ovens.",
+    "heroButtonText": "Explore Jhola Gur",
+    "featuredHeading": "Our Featured Products",
+    "footerDescription": "Sera Khabar delivers 100% pure date jaggery, patali, and homemade artisanal foods sourced directly from traditional rural harvesters.",
+    "copyrightText": "© 2026 Sera Khabar. All rights reserved."
+  },
+  "heroSlides": {
+    "slide1": {
+      "timeLabel": "8:00 AM · Signature Batch"
+    },
+    "slide2": {
+      "timeLabel": "10:00 AM · Pure Grain",
+      "title": "Premium Bij Gur",
+      "subheading": "Naturally grainy and rich date seed jaggery — 100% pure with zero added sugar or chemicals.",
+      "buttonText": "Explore Bij Gur"
+    },
+    "slide3": {
+      "timeLabel": "12:00 PM · Heritage Taste",
+      "title": "Pure Round Patali Gur",
+      "subheading": "Handcrafted by master harvesters of Jashore and Rajshahi — ideal for winter pithas and desserts.",
+      "buttonText": "Explore Patali"
+    },
+    "slide4": {
+      "timeLabel": "4:00 PM · Slow-Simmered",
+      "title": "Premium Danadar Gur",
+      "subheading": "Slow-simmered dark ruby granular jaggery that melts effortlessly with natural aroma.",
+      "buttonText": "Explore Danadar Gur"
+    }
+  },
+  "products": {
+    "prod-1": {
+      "name": "Premium Jhola Gur (1 kg)",
+      "category": "Date Jaggery",
+      "badge": "Bestseller",
+      "description": "A spoonful with roti, muri, or payesh — pure winter date sap simmered over clay ovens."
+    },
+    "prod-2": {
+      "name": "Premium Bij Gur (1 kg)",
+      "category": "Date Jaggery",
+      "badge": "Popular",
+      "description": "Naturally grainy and thick date seed jaggery with zero sugar or chemicals."
+    },
+    "prod-3": {
+      "name": "Pure Round Patali Gur (1 kg)",
+      "category": "Patali Jaggery",
+      "badge": "New",
+      "description": "Traditional round patali crafted by expert rural harvesters for winter pithas."
+    },
+    "prod-4": {
+      "name": "Premium Danadar Gur (1 kg)",
+      "category": "Date Jaggery",
+      "badge": "Pure",
+      "description": "Slow-simmered ruby granular jaggery crafted over clay ovens with rich aroma."
+    },
+    "prod-5": {
+      "name": "Foil Box Patali Combo (6 pcs)",
+      "category": "Homemade",
+      "badge": "Combo Deal",
+      "description": "Six hygienic foil-packed pure nolen patali blocks — perfect for gifting or family."
+    }
+  }
+}
