@@ -123,6 +123,10 @@ export function ThemeEditorProvider({
     dispatch({ type: "SET_TAB", tab });
   }, []);
 
+  const setActiveHeroSlideIndex = useCallback((index: number) => {
+    dispatch({ type: "SET_HERO_SLIDE_INDEX", index });
+  }, []);
+
   const setPreviewMode = useCallback((mode: PreviewMode) => {
     dispatch({ type: "SET_PREVIEW_MODE", mode });
   }, []);
@@ -141,6 +145,7 @@ export function ThemeEditorProvider({
     () => ({
       theme: state.present,
       activeTab: state.activeTab,
+      activeHeroSlideIndex: state.activeHeroSlideIndex,
       previewMode: state.previewMode,
       canUndo: state.past.length > 0,
       canRedo: state.future.length > 0,
@@ -154,11 +159,13 @@ export function ThemeEditorProvider({
       discardChanges,
       resetToDefault,
       setActiveTab,
+      setActiveHeroSlideIndex,
       setPreviewMode,
     }),
     [
       state.present,
       state.activeTab,
+      state.activeHeroSlideIndex,
       state.previewMode,
       state.past.length,
       state.future.length,
@@ -172,6 +179,7 @@ export function ThemeEditorProvider({
       discardChanges,
       resetToDefault,
       setActiveTab,
+      setActiveHeroSlideIndex,
       setPreviewMode,
     ]
   );

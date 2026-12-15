@@ -116,6 +116,15 @@
         "label": "Enable Hero Section",
         "description": "Turn off to hide the hero carousel from the live preview."
       },
+      "slidesTitle": "Carousel Slides ({{count}})",
+      "slidesDesc": "Select any slide below to customize its content and image.",
+      "slideItem": "Slide {{index}}",
+      "addSlide": "Add slide",
+      "removeSlide": "Remove slide",
+      "timeLabel": {
+        "label": "Badge / Time Label",
+        "placeholder": "e.g., 8:00 AM · Signature Batch"
+      },
       "heading": {
         "label": "Main Heading",
         "placeholder": "e.g., Liquid Date Jaggery"
@@ -123,6 +132,10 @@
       "subheading": {
         "label": "Subheading / Description",
         "placeholder": "e.g., Pure winter date sap simmered over clay ovens."
+      },
+      "price": {
+        "label": "Price (BDT ৳)",
+        "placeholder": "400"
       },
       "backgroundImageUrl": {
         "label": "Hero Product Image",
@@ -136,7 +149,11 @@
       "buttonUrl": {
         "label": "Button URL",
         "placeholder": "#featured-products"
-      }
+      },
+      "newSlideTimeLabel": "New Batch",
+      "newSlideTitle": "New Hero Slide",
+      "newSlideSubheading": "Add a short description for this featured slide.",
+      "newSlideButtonText": "Explore now"
     },
     "featuredProducts": {
       "enabled": {

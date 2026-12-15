@@ -46,11 +46,7 @@ export interface HeaderSettings {
 
 export interface HeroSettings {
   enabled: boolean;
-  heading: string;
-  subheading: string;
-  backgroundImageUrl: string;
-  buttonText: string;
-  buttonUrl: string;
+  slides: HeroSlide[];
 }
 
 export interface HeroSlide {

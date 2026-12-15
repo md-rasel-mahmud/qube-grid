@@ -116,6 +116,15 @@
         "label": "হিরো সেকশন চালু রাখুন",
         "description": "বন্ধ করলে লাইভ প্রিভিউ থেকে হিরো সেকশন সরে যাবে।"
       },
+      "slidesTitle": "ক্যারোসেল স্লাইড ({{count}})",
+      "slidesDesc": "এডিট করার জন্য নিচ থেকে যেকোনো স্লাইড নির্বাচন করুন।",
+      "slideItem": "স্লাইড {{index}}",
+      "addSlide": "স্লাইড যোগ করুন",
+      "removeSlide": "স্লাইড মুছুন",
+      "timeLabel": {
+        "label": "ব্যাজ / সময় লেবেল",
+        "placeholder": "যেমন: সকাল ৮টা · বিশেষ সংগ্রহ"
+      },
       "heading": {
         "label": "প্রধান শিরোনাম",
         "placeholder": "যেমন: ঝোলা গুড়"
@@ -123,6 +132,10 @@
       "subheading": {
         "label": "উপ-শিরোনাম / বিবরণ",
         "placeholder": "যেমন: রুটি, মুড়ি আর পায়েসে এক চামচ।"
+      },
+      "price": {
+        "label": "মূল্য (BDT ৳)",
+        "placeholder": "400"
       },
       "backgroundImageUrl": {
         "label": "হিরো পণ্যের ছবি",
@@ -136,7 +149,11 @@
       "buttonUrl": {
         "label": "বাটনের লিংক",
         "placeholder": "#featured-products"
-      }
+      },
+      "newSlideTimeLabel": "নতুন সংগ্রহ",
+      "newSlideTitle": "নতুন হিরো স্লাইড",
+      "newSlideSubheading": "এই স্লাইডের জন্য আপনার পণ্যের বিবরণ লিখুন।",
+      "newSlideButtonText": "বিস্তারিত দেখুন"
     },
     "featuredProducts": {
       "enabled": {

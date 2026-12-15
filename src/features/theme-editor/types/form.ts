@@ -6,6 +6,7 @@ export type FieldType =
   | "select"
   | "switch"
   | "number"
+  | "currency"
   | "image";
 
 export interface SelectOption {

@@ -1,18 +1,18 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect } from "react";
 import { StoryProgressBar } from "@/components/common/StoryProgressBar";
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
-import { useTranslation } from "@/lib/i18n/I18nContext";
-import { HERO_AUTOPLAY_DELAY_MS } from "@/features/theme-editor/data/editorPresets";
 import { useStoryCarousel } from "@/features/storefront-preview/hooks/useStoryCarousel";
-import { cn } from "@/lib/utils";
-import { buildHeroSlides } from "@/features/theme-editor/services/themeDomainService";
+import { useThemeEditor } from "@/features/theme-editor/context/ThemeEditorContext";
+import { HERO_AUTOPLAY_DELAY_MS } from "@/features/theme-editor/data/editorPresets";
 import type { HeroSettings } from "@/features/theme-editor/types/theme";
+import { useTranslation } from "@/lib/i18n/I18nContext";
+import { cn } from "@/lib/utils";
 import { StoreHeroSlideContent } from "./StoreHeroSlideContent";
 
 interface StoreHeroProps {
@@ -23,8 +23,8 @@ interface StoreHeroProps {
 
 /**
  * Storefront Hero section powered by shadcn Carousel (embla-carousel-react)
- * + embla-carousel-autoplay with a flush, full-width story progress bar
- * along the top border of the hero card.
+ * + embla-carousel-autoplay. Renders all editable hero.slides and stays synced
+ * with the selected slide index in HeroTab.
  */
 export function StoreHero({
   hero,
@@ -32,34 +32,23 @@ export function StoreHero({
   onSelectSection,
 }: StoreHeroProps) {
   const { t } = useTranslation();
-
-  const slides = useMemo(() => buildHeroSlides(hero, t), [hero, t]);
+  const { activeHeroSlideIndex } = useThemeEditor();
+  const slides = hero.slides;
 
   const { setApi, autoplayPlugin, activeIndex, progress, goTo } =
     useStoryCarousel({
       durationMs: HERO_AUTOPLAY_DELAY_MS,
-      enabled: hero.enabled,
+      enabled: hero.enabled && slides.length > 1,
     });
 
-  // Jump to slide 0 whenever the user edits Hero fields in the editor
-  const prevHeroKeyRef = useRef(
-    `${hero.heading}|${hero.subheading}|${hero.backgroundImageUrl}|${hero.buttonText}`
-  );
+  // Jump live preview carousel to the slide selected in HeroTab
   useEffect(() => {
-    const nextKey = `${hero.heading}|${hero.subheading}|${hero.backgroundImageUrl}|${hero.buttonText}`;
-    if (prevHeroKeyRef.current !== nextKey) {
-      prevHeroKeyRef.current = nextKey;
-      goTo(0);
+    if (activeHeroSlideIndex < slides.length) {
+      goTo(activeHeroSlideIndex);
     }
-  }, [
-    goTo,
-    hero.heading,
-    hero.subheading,
-    hero.backgroundImageUrl,
-    hero.buttonText,
-  ]);
+  }, [activeHeroSlideIndex, slides.length, goTo]);
 
-  if (!hero.enabled) return null;
+  if (!hero.enabled || slides.length === 0) return null;
 
   return (
     <section
@@ -83,7 +72,7 @@ export function StoreHero({
 
           <Carousel
             setApi={setApi}
-            opts={{ loop: true }}
+            opts={{ loop: slides.length > 1 }}
             plugins={[autoplayPlugin]}
             className="w-full"
           >

@@ -22,6 +22,7 @@ export interface ThemeEditorState {
   /** Redo history stack cleared on any new edit */
   future: ThemeConfig[];
   activeTab: EditorTabId;
+  activeHeroSlideIndex: number;
   previewMode: PreviewMode;
   hydrated: boolean;
 }
@@ -49,11 +50,13 @@ export type ThemeEditorAction =
     }
   | { type: "HYDRATE"; theme: ThemeConfig }
   | { type: "SET_TAB"; tab: EditorTabId }
+  | { type: "SET_HERO_SLIDE_INDEX"; index: number }
   | { type: "SET_PREVIEW_MODE"; mode: PreviewMode };
 
 export interface ThemeEditorContextValue {
   theme: ThemeConfig;
   activeTab: EditorTabId;
+  activeHeroSlideIndex: number;
   previewMode: PreviewMode;
   canUndo: boolean;
   canRedo: boolean;
@@ -70,5 +73,6 @@ export interface ThemeEditorContextValue {
   discardChanges: () => void;
   resetToDefault: () => void;
   setActiveTab: (tab: EditorTabId) => void;
+  setActiveHeroSlideIndex: (index: number) => void;
   setPreviewMode: (mode: PreviewMode) => void;
 }

@@ -10,6 +10,7 @@ import type {
   GeneralSettings,
   HeaderSettings,
   HeroSettings,
+  HeroSlide,
 } from "@/features/theme-editor/types/theme";
 
 type TranslateFn = (key: string) => string;
@@ -87,9 +88,9 @@ export function buildHeaderFields(
     : fields.filter((field) => field.key !== "announcementText");
 }
 
-export function buildHeroFields(
+export function buildHeroSectionToggleFields(
   t: TranslateFn
-): FormFieldSchema<HeroSettings & Record<string, unknown>>[] {
+): FormFieldSchema<Pick<HeroSettings, "enabled"> & Record<string, unknown>>[] {
   return [
     {
       key: "enabled",
@@ -97,8 +98,21 @@ export function buildHeroFields(
       type: "switch",
       description: t("fields.hero.enabled.description"),
     },
+  ];
+}
+
+export function buildHeroSlideFields(
+  t: TranslateFn
+): FormFieldSchema<HeroSlide & Record<string, unknown>>[] {
+  return [
     {
-      key: "heading",
+      key: "timeLabel",
+      label: t("fields.hero.timeLabel.label"),
+      type: "text",
+      placeholder: t("fields.hero.timeLabel.placeholder"),
+    },
+    {
+      key: "title",
       label: t("fields.hero.heading.label"),
       type: "text",
       placeholder: t("fields.hero.heading.placeholder"),
@@ -110,7 +124,14 @@ export function buildHeroFields(
       placeholder: t("fields.hero.subheading.placeholder"),
     },
     {
-      key: "backgroundImageUrl",
+      key: "price",
+      label: t("fields.hero.price.label"),
+      type: "currency",
+      min: 0,
+      placeholder: t("fields.hero.price.placeholder"),
+    },
+    {
+      key: "imageUrl",
       label: t("fields.hero.backgroundImageUrl.label"),
       type: "image",
       placeholder: t("fields.hero.backgroundImageUrl.placeholder"),

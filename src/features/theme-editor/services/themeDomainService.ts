@@ -1,8 +1,5 @@
 import type React from "react";
-import {
-  HERO_SECONDARY_SLIDES,
-  SOCIAL_PLATFORM_IDS,
-} from "@/features/theme-editor/data/editorPresets";
+import { SOCIAL_PLATFORM_IDS } from "@/features/theme-editor/data/editorPresets";
 import {
   createId,
   getContrastColor,
@@ -10,7 +7,6 @@ import {
 } from "@/lib/theme-utils";
 import type {
   GeneralSettings,
-  HeroSettings,
   HeroSlide,
   NavMenuItem,
   Product,
@@ -53,37 +49,48 @@ export function getVisibleFeaturedProducts(
   return visible;
 }
 
-/**
- * Composes the hero carousel slides by combining the live-editable first slide
- * with localized secondary showcase slides.
- */
-export function buildHeroSlides(
-  hero: HeroSettings,
-  t: (key: string) => string
+/* ---------- Hero Carousel Slides CRUD ---------- */
+
+export function addHeroSlideItem(
+  slides: readonly HeroSlide[],
+  defaults: {
+    timeLabel: string;
+    title: string;
+    subheading: string;
+    buttonText: string;
+  }
 ): HeroSlide[] {
-  const primarySlide: HeroSlide = {
-    id: "hero-jhola",
-    timeLabel: t("heroSlides.slide1.timeLabel"),
-    title: hero.heading,
-    subheading: hero.subheading,
-    imageUrl: hero.backgroundImageUrl,
-    price: 400,
-    buttonText: hero.buttonText,
-    buttonUrl: hero.buttonUrl,
-  };
+  return [
+    ...slides,
+    {
+      id: createId("hero"),
+      timeLabel: defaults.timeLabel,
+      title: defaults.title,
+      subheading: defaults.subheading,
+      imageUrl: "/assets/products/box-patali.png",
+      price: 500,
+      buttonText: defaults.buttonText,
+      buttonUrl: "#featured-products",
+    },
+  ];
+}
 
-  const secondarySlides: HeroSlide[] = HERO_SECONDARY_SLIDES.map((item) => ({
-    id: item.id,
-    timeLabel: t(`heroSlides.${item.slideKey}.timeLabel`),
-    title: t(`heroSlides.${item.slideKey}.title`),
-    subheading: t(`heroSlides.${item.slideKey}.subheading`),
-    imageUrl: item.imageUrl,
-    price: item.price,
-    buttonText: t(`heroSlides.${item.slideKey}.buttonText`),
-    buttonUrl: item.buttonUrl,
-  }));
+export function updateHeroSlideItem(
+  slides: readonly HeroSlide[],
+  id: string,
+  patch: Partial<Omit<HeroSlide, "id">>
+): HeroSlide[] {
+  return slides.map((slide) =>
+    slide.id === id ? { ...slide, ...patch } : slide
+  );
+}
 
-  return [primarySlide, ...secondarySlides];
+export function removeHeroSlideItem(
+  slides: readonly HeroSlide[],
+  id: string
+): HeroSlide[] {
+  if (slides.length <= 1) return [...slides];
+  return slides.filter((slide) => slide.id !== id);
 }
 
 /* ---------- Navigation Menu CRUD ---------- */

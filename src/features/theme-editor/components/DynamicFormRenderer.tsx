@@ -93,6 +93,23 @@ export function DynamicFormRenderer<TValues extends Record<string, unknown>>({
               />
             )}
 
+            {field.type === "currency" && (
+              <Input
+                id={fieldId}
+                type="number"
+                min={field.min ?? 0}
+                value={Number(rawValue ?? 0)}
+                placeholder={field.placeholder}
+                onChange={(e) => {
+                  const parsed = Number(e.target.value);
+                  onChange(
+                    field.key,
+                    (Number.isNaN(parsed) ? 0 : Math.max(0, parsed)) as TValues[typeof field.key]
+                  );
+                }}
+              />
+            )}
+
             {field.type === "textarea" && (
               <Textarea
                 id={fieldId}

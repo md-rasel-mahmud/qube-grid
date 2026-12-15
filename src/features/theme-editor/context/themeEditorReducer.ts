@@ -6,7 +6,7 @@ import type {
   ThemeEditorState,
 } from "./themeEditorTypes";
 
-export const THEME_STORAGE_KEY = "qubegrid-serakhabar-theme-v3";
+export const THEME_STORAGE_KEY = "qubegrid-serakhabar-theme-v4";
 const MAX_HISTORY = 50;
 
 export const initialThemeEditorState: ThemeEditorState = {
@@ -15,6 +15,7 @@ export const initialThemeEditorState: ThemeEditorState = {
   past: [],
   future: [],
   activeTab: "general",
+  activeHeroSlideIndex: 0,
   previewMode: "desktop",
   hydrated: false,
 };
@@ -89,24 +90,41 @@ export function translateDefaultStrings(
     },
     hero: {
       ...config.hero,
-      heading: swapIfDefault(
-        config.hero.heading,
-        bnDefault.hero.heading,
-        enDefault.hero.heading,
-        targetDefault.hero.heading
-      ),
-      subheading: swapIfDefault(
-        config.hero.subheading,
-        bnDefault.hero.subheading,
-        enDefault.hero.subheading,
-        targetDefault.hero.subheading
-      ),
-      buttonText: swapIfDefault(
-        config.hero.buttonText,
-        bnDefault.hero.buttonText,
-        enDefault.hero.buttonText,
-        targetDefault.hero.buttonText
-      ),
+      slides: config.hero.slides.map((slide) => {
+        const bnSlide = bnDefault.hero.slides.find((s) => s.id === slide.id);
+        const enSlide = enDefault.hero.slides.find((s) => s.id === slide.id);
+        const targetSlide = targetDefault.hero.slides.find(
+          (s) => s.id === slide.id
+        );
+        if (!bnSlide || !enSlide || !targetSlide) return slide;
+        return {
+          ...slide,
+          timeLabel: swapIfDefault(
+            slide.timeLabel,
+            bnSlide.timeLabel,
+            enSlide.timeLabel,
+            targetSlide.timeLabel
+          ),
+          title: swapIfDefault(
+            slide.title,
+            bnSlide.title,
+            enSlide.title,
+            targetSlide.title
+          ),
+          subheading: swapIfDefault(
+            slide.subheading,
+            bnSlide.subheading,
+            enSlide.subheading,
+            targetSlide.subheading
+          ),
+          buttonText: swapIfDefault(
+            slide.buttonText,
+            bnSlide.buttonText,
+            enSlide.buttonText,
+            targetSlide.buttonText
+          ),
+        };
+      }),
     },
     featuredProducts: {
       ...config.featuredProducts,
@@ -146,7 +164,13 @@ export function mergeThemeWithDefaults(
   return {
     general: { ...defaults.general, ...(parsed.general ?? {}) },
     header: { ...defaults.header, ...(parsed.header ?? {}) },
-    hero: { ...defaults.hero, ...(parsed.hero ?? {}) },
+    hero: {
+      enabled: parsed.hero?.enabled ?? defaults.hero.enabled,
+      slides:
+        Array.isArray(parsed.hero?.slides) && parsed.hero.slides.length > 0
+          ? parsed.hero.slides
+          : defaults.hero.slides,
+    },
     featuredProducts: {
       ...defaults.featuredProducts,
       ...(parsed.featuredProducts ?? {}),
@@ -291,6 +315,9 @@ export function themeEditorReducer(
 
     case "SET_TAB":
       return { ...state, activeTab: action.tab };
+
+    case "SET_HERO_SLIDE_INDEX":
+      return { ...state, activeHeroSlideIndex: Math.max(0, action.index) };
 
     case "SET_PREVIEW_MODE":
       return { ...state, previewMode: action.mode };

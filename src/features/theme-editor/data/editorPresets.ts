@@ -71,35 +71,3 @@ export const FONT_OPTIONS: readonly FontOption[] = [
     cssVariable: "var(--font-outfit), system-ui, sans-serif",
   },
 ];
-
-export interface StaticHeroSlideConfig {
-  id: string;
-  slideKey: "slide2" | "slide3" | "slide4";
-  imageUrl: string;
-  price: number;
-  buttonUrl: string;
-}
-
-export const HERO_SECONDARY_SLIDES: readonly StaticHeroSlideConfig[] = [
-  {
-    id: "hero-bij",
-    slideKey: "slide2",
-    imageUrl: "/assets/products/bij-gur.png",
-    price: 450,
-    buttonUrl: "#featured-products",
-  },
-  {
-    id: "hero-patali",
-    slideKey: "slide3",
-    imageUrl: "/assets/products/patali-gur.png",
-    price: 480,
-    buttonUrl: "#featured-products",
-  },
-  {
-    id: "hero-danadar",
-    slideKey: "slide4",
-    imageUrl: "/assets/products/danadar-gur.png",
-    price: 460,
-    buttonUrl: "#featured-products",
-  },
-];
