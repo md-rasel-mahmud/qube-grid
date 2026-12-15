@@ -11,6 +11,7 @@ import type {
   HeaderSettings,
   HeroSettings,
   HeroSlide,
+  Product,
 } from "@/features/theme-editor/types/theme";
 
 type TranslateFn = (key: string) => string;
@@ -177,6 +178,57 @@ export function buildFeaturedProductsFields(
       max: maxProducts,
       step: 1,
       description: t("fields.featuredProducts.displayCount.description"),
+    },
+  ];
+}
+
+export function buildProductFields(
+  t: TranslateFn
+): FormFieldSchema<Product & Record<string, unknown>>[] {
+  return [
+    {
+      key: "name",
+      label: t("fields.featuredProducts.productName.label"),
+      type: "text",
+      placeholder: t("fields.featuredProducts.productName.placeholder"),
+    },
+    {
+      key: "category",
+      label: t("fields.featuredProducts.productCategory.label"),
+      type: "text",
+      placeholder: t("fields.featuredProducts.productCategory.placeholder"),
+    },
+    {
+      key: "badge",
+      label: t("fields.featuredProducts.productBadge.label"),
+      type: "text",
+      placeholder: t("fields.featuredProducts.productBadge.placeholder"),
+    },
+    {
+      key: "price",
+      label: t("fields.featuredProducts.productPrice.label"),
+      type: "currency",
+      min: 0,
+      placeholder: t("fields.featuredProducts.productPrice.placeholder"),
+    },
+    {
+      key: "originalPrice",
+      label: t("fields.featuredProducts.productOriginalPrice.label"),
+      type: "currency",
+      min: 0,
+      placeholder: t("fields.featuredProducts.productOriginalPrice.placeholder"),
+    },
+    {
+      key: "imageUrl",
+      label: t("fields.featuredProducts.productImage.label"),
+      type: "image",
+      placeholder: t("fields.featuredProducts.productImage.placeholder"),
+    },
+    {
+      key: "description",
+      label: t("fields.featuredProducts.productDescription.label"),
+      type: "textarea",
+      placeholder: t("fields.featuredProducts.productDescription.placeholder"),
     },
   ];
 }

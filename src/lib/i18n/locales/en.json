@@ -171,7 +171,43 @@
       "selectProducts": "Select Products ({{selected}}/{{total}})",
       "showingCount": "Showing {{count}} products in preview.",
       "selectAll": "All",
-      "clearAll": "Clear"
+      "clearAll": "Clear",
+      "addProduct": "Add product",
+      "editProduct": "Edit product",
+      "doneEditing": "Done",
+      "removeProduct": "Remove product",
+      "productName": {
+        "label": "Product Name",
+        "placeholder": "e.g., Premium Jhola Gur (1 kg)"
+      },
+      "productCategory": {
+        "label": "Category",
+        "placeholder": "e.g., Date Jaggery"
+      },
+      "productBadge": {
+        "label": "Badge",
+        "placeholder": "e.g., Bestseller"
+      },
+      "productPrice": {
+        "label": "Sale Price (BDT ৳)",
+        "placeholder": "400"
+      },
+      "productOriginalPrice": {
+        "label": "Original Price (optional, BDT ৳)",
+        "placeholder": "460"
+      },
+      "productImage": {
+        "label": "Product Image",
+        "placeholder": "/assets/products/jhola-gur.png"
+      },
+      "productDescription": {
+        "label": "Description",
+        "placeholder": "Write a short description for this product"
+      },
+      "newProductName": "New Product",
+      "newProductCategory": "Homemade",
+      "newProductBadge": "New",
+      "newProductDescription": "Add a short description for this product."
     },
     "footer": {
       "description": {

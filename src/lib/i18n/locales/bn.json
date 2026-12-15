@@ -171,7 +171,43 @@
       "selectProducts": "পণ্য নির্বাচন ({{selected}}/{{total}})",
       "showingCount": "প্রিভিউতে {{count}}টি পণ্য দেখানো হচ্ছে।",
       "selectAll": "সবগুলো",
-      "clearAll": "মুছুন"
+      "clearAll": "মুছুন",
+      "addProduct": "পণ্য যোগ করুন",
+      "editProduct": "পণ্য এডিট করুন",
+      "doneEditing": "সম্পন্ন",
+      "removeProduct": "পণ্য মুছুন",
+      "productName": {
+        "label": "পণ্যের নাম",
+        "placeholder": "যেমন: প্রিমিয়াম ঝোলা গুড় (১ কেজি)"
+      },
+      "productCategory": {
+        "label": "ক্যাটাগরি",
+        "placeholder": "যেমন: খেজুরের গুড়"
+      },
+      "productBadge": {
+        "label": "ব্যাজ",
+        "placeholder": "যেমন: বেস্টসেলার"
+      },
+      "productPrice": {
+        "label": "বিক্রয় মূল্য (BDT ৳)",
+        "placeholder": "400"
+      },
+      "productOriginalPrice": {
+        "label": "পূর্বের মূল্য (ঐচ্ছিক, BDT ৳)",
+        "placeholder": "460"
+      },
+      "productImage": {
+        "label": "পণ্যের ছবি",
+        "placeholder": "/assets/products/jhola-gur.png"
+      },
+      "productDescription": {
+        "label": "পণ্যের বিবরণ",
+        "placeholder": "পণ্যের সংক্ষিপ্ত বিবরণ লিখুন"
+      },
+      "newProductName": "নতুন পণ্য",
+      "newProductCategory": "হোমমেড",
+      "newProductBadge": "নতুন",
+      "newProductDescription": "এই পণ্যের সংক্ষিপ্ত বিবরণ এখানে লিখুন।"
     },
     "footer": {
       "description": {

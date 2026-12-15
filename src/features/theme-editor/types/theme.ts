@@ -65,6 +65,7 @@ export interface FeaturedProductsSettings {
   heading: string;
   displayCount: number;
   selectedProductIds: string[];
+  products: Product[];
 }
 
 export type SocialPlatform =

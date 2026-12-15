@@ -9,7 +9,6 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { useTranslation } from "@/lib/i18n/I18nContext";
-import { MOCK_PRODUCTS } from "@/features/theme-editor/data/mockProducts";
 import { formatNumber } from "@/lib/theme-utils";
 import { cn } from "@/lib/utils";
 import { getVisibleFeaturedProducts } from "@/features/theme-editor/services/themeDomainService";
@@ -36,11 +35,11 @@ export function StoreFeaturedProducts({
   const selectedProducts = useMemo(
     () =>
       getVisibleFeaturedProducts(
-        MOCK_PRODUCTS,
+        featured.products,
         featured.selectedProductIds,
-        featured.displayCount
+        featured.displayCount,
       ),
-    [featured.selectedProductIds, featured.displayCount]
+    [featured.products, featured.selectedProductIds, featured.displayCount],
   );
 
   if (!featured.enabled) return null;
@@ -51,14 +50,14 @@ export function StoreFeaturedProducts({
       onClick={onSelectSection}
       className={cn(
         "group relative cursor-pointer border-t bg-background transition-shadow hover:ring-2 hover:ring-inset hover:ring-primary/30",
-        isMobile ? "px-4 py-8" : "px-8 py-14"
+        isMobile ? "px-4 py-8" : "px-8 py-14",
       )}
     >
       <div className="mx-auto max-w-6xl">
         <div
           className={cn(
             "mb-8 flex items-end justify-between gap-4 border-b pb-5",
-            isMobile && "mb-6 flex-col items-start gap-1.5"
+            isMobile && "mb-6 flex-col items-start gap-1.5",
           )}
         >
           <div className="flex flex-col gap-1">
@@ -66,7 +65,7 @@ export function StoreFeaturedProducts({
               style={{ color: "var(--store-primary)" }}
               className={cn(
                 "font-bold tracking-tight transition-colors",
-                isMobile ? "text-xl" : "text-3xl"
+                isMobile ? "text-xl" : "text-3xl",
               )}
             >
               {featured.heading}
@@ -101,7 +100,7 @@ export function StoreFeaturedProducts({
                     ? "grid-cols-2"
                     : selectedProducts.length === 3
                       ? "grid-cols-3"
-                      : "grid-cols-2 xl:grid-cols-4"
+                      : "grid-cols-2 xl:grid-cols-4",
             )}
           >
             {selectedProducts.map((product) => (

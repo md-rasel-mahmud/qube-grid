@@ -11,9 +11,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import type { Product } from "@/features/theme-editor/types/theme";
 import { useTranslation } from "@/lib/i18n/I18nContext";
 import { formatCurrency } from "@/lib/theme-utils";
-import type { Product } from "@/features/theme-editor/types/theme";
 
 interface ProductCardProps {
   product: Product;
@@ -27,30 +27,29 @@ export const ProductCard = React.memo(function ProductCard({
   product,
 }: ProductCardProps) {
   const { t, lang } = useTranslation();
-  const name = t(`products.${product.id}.name`);
-  const badge = t(`products.${product.id}.badge`);
-  const description = t(`products.${product.id}.description`);
 
   return (
     <Card className="relative mx-auto flex w-full max-w-sm flex-col overflow-hidden pt-0">
       {/* Product image with floating top-right badge */}
       <div className="relative aspect-video w-full overflow-hidden bg-muted/40 p-3">
-        <Badge
-          variant="secondary"
-          className="absolute right-2.5 top-2.5 z-10 shadow-xs"
-        >
-          {badge}
-        </Badge>
+        {product.badge ? (
+          <Badge
+            variant="secondary"
+            className="absolute right-2.5 top-2.5 z-10 shadow-xs"
+          >
+            {product.badge}
+          </Badge>
+        ) : null}
         <img
           src={product.imageUrl}
-          alt={name}
+          alt={product.name}
           className="size-full object-contain"
         />
       </div>
 
       {/* Full-width product details */}
       <CardHeader className="flex-1">
-        <CardTitle className="leading-snug">{name}</CardTitle>
+        <CardTitle className="leading-snug">{product.name}</CardTitle>
         <div className="flex items-baseline gap-2 pt-0.5">
           <span
             style={{ color: "var(--store-primary)" }}
@@ -58,14 +57,14 @@ export const ProductCard = React.memo(function ProductCard({
           >
             {formatCurrency(product.price, lang)}
           </span>
-          {product.originalPrice && (
+          {product.originalPrice && product.originalPrice > 0 ? (
             <span className="text-xs text-muted-foreground line-through">
               {formatCurrency(product.originalPrice, lang)}
             </span>
-          )}
+          ) : null}
         </div>
         <CardDescription className="line-clamp-2">
-          {description}
+          {product.description}
         </CardDescription>
       </CardHeader>
 

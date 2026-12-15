@@ -150,7 +150,7 @@ export function removeSocialLinkItem(
   return links.filter((link) => link.id !== id);
 }
 
-/* ---------- Product Selection Helpers ---------- */
+/* ---------- Product Selection & Catalog CRUD ---------- */
 
 export function toggleProductSelection(
   selectedIds: readonly string[],
@@ -159,4 +159,44 @@ export function toggleProductSelection(
   return selectedIds.includes(productId)
     ? selectedIds.filter((id) => id !== productId)
     : [...selectedIds, productId];
+}
+
+export function addProductItem(
+  products: readonly Product[],
+  defaults: {
+    name: string;
+    category: string;
+    badge: string;
+    description: string;
+  }
+): { products: Product[]; created: Product } {
+  const created: Product = {
+    id: createId("prod"),
+    name: defaults.name,
+    category: defaults.category,
+    price: 450,
+    rating: 4.9,
+    reviewCount: 1,
+    badge: defaults.badge,
+    description: defaults.description,
+    imageUrl: "/assets/products/jhola-gur.png",
+  };
+  return { products: [...products, created], created };
+}
+
+export function updateProductItem(
+  products: readonly Product[],
+  id: string,
+  patch: Partial<Omit<Product, "id">>
+): Product[] {
+  return products.map((product) =>
+    product.id === id ? { ...product, ...patch } : product
+  );
+}
+
+export function removeProductItem(
+  products: readonly Product[],
+  id: string
+): Product[] {
+  return products.filter((product) => product.id !== id);
 }

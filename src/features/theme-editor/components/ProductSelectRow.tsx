@@ -1,64 +1,92 @@
 "use client";
 
 import React from "react";
+import { PencilIcon, XIcon } from "lucide-react";
+import { TooltipIconButton } from "@/components/common/TooltipIconButton";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import type { Product } from "@/features/theme-editor/types/theme";
 import { useTranslation } from "@/lib/i18n/I18nContext";
 import { formatCurrency } from "@/lib/theme-utils";
 import { cn } from "@/lib/utils";
-import type { Product } from "@/features/theme-editor/types/theme";
 
 interface ProductSelectRowProps {
   product: Product;
   selected: boolean;
+  isEditing: boolean;
   onToggle: (productId: string) => void;
+  onToggleEdit: (productId: string) => void;
 }
 
 /**
- * Selectable product row inside the Featured Products customization tab.
+ * Selectable product row inside FeaturedProductsTab with a quick inline edit toggle.
  */
 export function ProductSelectRow({
   product,
   selected,
+  isEditing,
   onToggle,
+  onToggleEdit,
 }: ProductSelectRowProps) {
   const { t, lang } = useTranslation();
   const checkboxId = `product-select-${product.id}`;
-  const productName = t(`products.${product.id}.name`);
-  const productCategory = t(`products.${product.id}.category`);
 
   return (
-    <Label
-      htmlFor={checkboxId}
+    <div
       className={cn(
-        "flex cursor-pointer items-center gap-2.5 rounded-lg border p-2 transition-colors",
-        selected
-          ? "border-primary/50 bg-accent/60"
-          : "bg-background hover:bg-muted/50"
+        "flex items-center gap-2 rounded-lg border p-2 transition-colors",
+        isEditing
+          ? "border-primary bg-accent/70"
+          : selected
+            ? "border-primary/40 bg-accent/40"
+            : "bg-background hover:bg-muted/50"
       )}
     >
-      <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted/50 p-1">
-        <img
-          src={product.imageUrl}
-          alt={productName}
-          className="size-full object-contain"
+      <Label
+        htmlFor={checkboxId}
+        className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5"
+      >
+        <Checkbox
+          id={checkboxId}
+          checked={selected}
+          onCheckedChange={() => onToggle(product.id)}
         />
-      </div>
 
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-xs font-medium text-foreground">
-          {productName}
-        </p>
-        <p className="text-[11px] font-normal text-muted-foreground">
-          {productCategory} · {formatCurrency(product.price, lang)}
-        </p>
-      </div>
+        <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted/50 p-1">
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            className="size-full object-contain"
+          />
+        </div>
 
-      <Checkbox
-        id={checkboxId}
-        checked={selected}
-        onCheckedChange={() => onToggle(product.id)}
-      />
-    </Label>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs font-medium text-foreground">
+            {product.name}
+          </p>
+          <p className="text-[11px] font-normal text-muted-foreground">
+            {product.category} · {formatCurrency(product.price, lang)}
+          </p>
+        </div>
+      </Label>
+
+      <TooltipIconButton
+        tooltip={
+          isEditing
+            ? t("fields.featuredProducts.doneEditing")
+            : t("fields.featuredProducts.editProduct")
+        }
+        ariaLabel={
+          isEditing
+            ? t("fields.featuredProducts.doneEditing")
+            : t("fields.featuredProducts.editProduct")
+        }
+        variant={isEditing ? "secondary" : "ghost"}
+        size="icon-xs"
+        onClick={() => onToggleEdit(product.id)}
+      >
+        {isEditing ? <XIcon /> : <PencilIcon />}
+      </TooltipIconButton>
+    </div>
   );
 }

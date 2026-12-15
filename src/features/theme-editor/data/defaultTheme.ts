@@ -1,8 +1,25 @@
+import { MOCK_PRODUCTS } from "@/features/theme-editor/data/mockProducts";
 import {
   translate,
   type SupportedLanguage,
 } from "@/lib/i18n/translate";
-import type { ThemeConfig } from "@/features/theme-editor/types/theme";
+import type { Product, ThemeConfig } from "@/features/theme-editor/types/theme";
+
+/**
+ * Builds localized default products from the predefined catalog.
+ */
+export function createDefaultProducts(
+  lang: SupportedLanguage = "bn"
+): Product[] {
+  const t = (key: string) => translate(lang, key);
+  return MOCK_PRODUCTS.map((product) => ({
+    ...product,
+    name: t(`products.${product.id}.name`),
+    category: t(`products.${product.id}.category`),
+    badge: t(`products.${product.id}.badge`),
+    description: t(`products.${product.id}.description`),
+  }));
+}
 
 /**
  * Builds the default ThemeConfig for the given locale ('bn' | 'en')
@@ -81,6 +98,7 @@ export function createDefaultTheme(
       heading: t("defaults.featuredHeading"),
       displayCount: 4,
       selectedProductIds: ["prod-1", "prod-2", "prod-3", "prod-4", "prod-5"],
+      products: createDefaultProducts(lang),
     },
     footer: {
       description: t("defaults.footerDescription"),

@@ -6,7 +6,7 @@ import type {
   ThemeEditorState,
 } from "./themeEditorTypes";
 
-export const THEME_STORAGE_KEY = "qubegrid-serakhabar-theme-v4";
+export const THEME_STORAGE_KEY = "qubegrid-serakhabar-theme-v5";
 const MAX_HISTORY = 50;
 
 export const initialThemeEditorState: ThemeEditorState = {
@@ -134,6 +134,45 @@ export function translateDefaultStrings(
         enDefault.featuredProducts.heading,
         targetDefault.featuredProducts.heading
       ),
+      products: config.featuredProducts.products.map((product) => {
+        const bnProd = bnDefault.featuredProducts.products.find(
+          (p) => p.id === product.id
+        );
+        const enProd = enDefault.featuredProducts.products.find(
+          (p) => p.id === product.id
+        );
+        const targetProd = targetDefault.featuredProducts.products.find(
+          (p) => p.id === product.id
+        );
+        if (!bnProd || !enProd || !targetProd) return product;
+        return {
+          ...product,
+          name: swapIfDefault(
+            product.name,
+            bnProd.name,
+            enProd.name,
+            targetProd.name
+          ),
+          category: swapIfDefault(
+            product.category,
+            bnProd.category,
+            enProd.category,
+            targetProd.category
+          ),
+          badge: swapIfDefault(
+            product.badge ?? "",
+            bnProd.badge ?? "",
+            enProd.badge ?? "",
+            targetProd.badge ?? ""
+          ),
+          description: swapIfDefault(
+            product.description,
+            bnProd.description,
+            enProd.description,
+            targetProd.description
+          ),
+        };
+      }),
     },
     footer: {
       ...config.footer,
@@ -174,6 +213,11 @@ export function mergeThemeWithDefaults(
     featuredProducts: {
       ...defaults.featuredProducts,
       ...(parsed.featuredProducts ?? {}),
+      products:
+        Array.isArray(parsed.featuredProducts?.products) &&
+        parsed.featuredProducts.products.length > 0
+          ? parsed.featuredProducts.products
+          : defaults.featuredProducts.products,
     },
     footer: { ...defaults.footer, ...(parsed.footer ?? {}) },
     sectionOrder:
